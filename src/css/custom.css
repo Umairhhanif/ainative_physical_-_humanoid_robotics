@@ -1,0 +1,500 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* Custom Neon Theme */
+:root {
+  --ifm-color-primary: #00ffff;
+  /* Neon Cyan */
+  --ifm-color-primary-dark: #00e6e6;
+  --ifm-color-primary-darker: #00d9d9;
+  --ifm-color-primary-darkest: #00b3b3;
+  --ifm-color-primary-light: #1affff;
+  --ifm-color-primary-lighter: #33ffff;
+  --ifm-color-primary-lightest: #80ffff;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* Forcing Dark Mode Aesthetics even in "light" mode if user switches, 
+   but ideally we stick to dark. */
+[data-theme='light'] {
+  --ifm-color-primary: #00cccc;
+  --ifm-color-primary-dark: #00b8b8;
+  --ifm-color-primary-darker: #00adad;
+  --ifm-color-primary-darkest: #008f8f;
+  --ifm-color-primary-light: #1affff;
+  --ifm-color-primary-lighter: #33ffff;
+  --ifm-color-primary-lightest: #80ffff;
+  --ifm-background-color: #f0f0f0;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #00ffff;
+  --ifm-color-primary-dark: #00e6e6;
+  --ifm-color-primary-darker: #00d9d9;
+  --ifm-color-primary-darkest: #00b3b3;
+  --ifm-color-primary-light: #1affff;
+  --ifm-color-primary-lighter: #33ffff;
+  --ifm-color-primary-lightest: #80ffff;
+
+  --ifm-background-color: #0a0a12;
+  /* Deep Black/Navy */
+  --ifm-background-surface-color: #12121f;
+  --ifm-navbar-background-color: #0a0a12;
+  --ifm-footer-background-color: #050509;
+
+  --ifm-font-color-base: #e0e0e0;
+  --ifm-heading-color: #ffffff;
+}
+
+/* Neon Glow Effects */
+.navbar__title {
+  text-shadow: 0 0 5px var(--ifm-color-primary), 0 0 10px var(--ifm-color-primary);
+}
+
+h1,
+h2,
+h3 {
+  color: #fff;
+}
+
+h1 {
+  text-shadow: 0 0 2px var(--ifm-color-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ifm-color-primary);
+}
+
+/* Animations */
+@keyframes neonPulse {
+  0% {
+    box-shadow: 0 0 5px var(--ifm-color-primary), 0 0 10px var(--ifm-color-primary);
+  }
+
+  50% {
+    box-shadow: 0 0 10px var(--ifm-color-primary), 0 0 20px var(--ifm-color-primary), 0 0 30px var(--ifm-color-primary);
+  }
+
+  100% {
+    box-shadow: 0 0 5px var(--ifm-color-primary), 0 0 10px var(--ifm-color-primary);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply fade in to main content - handled by granular element animation */
+
+/* Staggered Text Loading Effect */
+.markdown>* {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.markdown>*:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.markdown>*:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.markdown>*:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.markdown>*:nth-child(4) {
+  animation-delay: 0.25s;
+}
+
+.markdown>*:nth-child(5) {
+  animation-delay: 0.3s;
+}
+
+.markdown>*:nth-child(6) {
+  animation-delay: 0.35s;
+}
+
+.markdown>*:nth-child(7) {
+  animation-delay: 0.4s;
+}
+
+.markdown>*:nth-child(8) {
+  animation-delay: 0.45s;
+}
+
+.markdown>*:nth-child(9) {
+  animation-delay: 0.5s;
+}
+
+.markdown>*:nth-child(10) {
+  animation-delay: 0.55s;
+}
+
+.markdown>*:nth-child(11) {
+  animation-delay: 0.6s;
+}
+
+.markdown>*:nth-child(12) {
+  animation-delay: 0.65s;
+}
+
+.markdown>*:nth-child(13) {
+  animation-delay: 0.7s;
+}
+
+.markdown>*:nth-child(14) {
+  animation-delay: 0.75s;
+}
+
+.markdown>*:nth-child(15) {
+  animation-delay: 0.8s;
+}
+
+/* Fallback for remaining items to just fade in with a fixed delay */
+.markdown>*:nth-child(n+16) {
+  animation-delay: 0.85s;
+}
+
+/* Header Animations */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  animation: slideInLeft 0.8s ease-out forwards;
+  position: relative;
+}
+
+/* Neon Link Animation */
+.markdown a {
+  position: relative;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.markdown a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--ifm-color-primary);
+  transition: width 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 5px var(--ifm-color-primary);
+}
+
+.markdown a:hover::after {
+  width: 100%;
+}
+
+.markdown a:hover {
+  color: var(--ifm-color-primary);
+  text-shadow: 0 0 5px var(--ifm-color-primary);
+}
+
+/* Blockquote Animation */
+.markdown blockquote {
+  border-left: 4px solid var(--ifm-color-primary);
+  background: rgba(0, 255, 255, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.markdown blockquote:hover {
+  transform: translateX(5px);
+  box-shadow: -5px 0 15px rgba(0, 255, 255, 0.2);
+}
+
+/* Abstract CSS Heroes */
+.hero-container {
+  width: 100%;
+  height: 300px;
+  background: #050508;
+  border-radius: 12px;
+  border: 1px solid var(--ifm-color-primary);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+/* 1. Data Grid (Part 4) */
+.hero-data {
+  background:
+    linear-gradient(var(--ifm-color-primary) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ifm-color-primary) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-color: transparent;
+  opacity: 0.5;
+  animation: scrollGrid 20s linear infinite;
+}
+
+@keyframes scrollGrid {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 400px;
+  }
+}
+
+/* 2. Perception Scanner (Part 5) */
+.hero-scanner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--ifm-color-primary);
+  box-shadow: 0 0 20px var(--ifm-color-primary);
+  animation: scanDown 3s ease-in-out infinite;
+}
+
+@keyframes scanDown {
+
+  0%,
+  100% {
+    top: 0%;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* 3. Actuation Pulse (Part 6) */
+.hero-pulse::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid var(--ifm-color-primary);
+  animation: pulseRing 2s infinite;
+}
+
+.hero-pulse::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--ifm-color-primary);
+  box-shadow: 0 0 30px var(--ifm-color-primary);
+  animation: pulseCore 2s infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    width: 100px;
+    height: 100px;
+    opacity: 1;
+  }
+
+  100% {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+}
+
+@keyframes pulseCore {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+
+.hero-locomotion {
+  background: repeating-linear-gradient(90deg,
+      var(--ifm-background-color),
+      var(--ifm-background-color) 20px,
+      var(--ifm-color-primary) 20px,
+      var(--ifm-color-primary) 40px);
+  background-size: 40px 100%;
+  opacity: 0.8;
+  animation: movePath 1s linear infinite;
+}
+
+@keyframes movePath {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 80px 0;
+  }
+}
+
+/* 5. Manipulation Grasp (Part 8) */
+.hero-manipulation::before,
+.hero-manipulation::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 100px;
+  height: 20px;
+  background: var(--ifm-color-primary);
+  box-shadow: 0 0 15px var(--ifm-color-primary);
+  transition: transform 0.5s ease;
+  animation: grasp 3s infinite;
+}
+
+.hero-manipulation::before {
+  left: 0;
+  transform-origin: left center;
+}
+
+.hero-manipulation::after {
+  right: 0;
+  transform-origin: right center;
+}
+
+@keyframes grasp {
+
+  0%,
+  100% {
+    width: 100px;
+  }
+
+  50% {
+    width: 45%;
+  }
+}
+
+/* 6. Deployment Network (Part 10) */
+.hero-deployment {
+  background-image: radial-gradient(circle, var(--ifm-color-primary) 2px, transparent 2px);
+  background-size: 50px 50px;
+  animation: flickerNetwork 4s infinite;
+}
+
+@keyframes flickerNetwork {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Button Animations */
+.button,
+button,
+.pagination-nav__link {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.button:hover,
+button:hover,
+.pagination-nav__link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  text-shadow: 0 0 8px var(--ifm-color-primary);
+}
+
+.button:active,
+button:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 5px var(--ifm-color-primary);
+}
+
+/* Image Hover Effects */
+img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 8px;
+}
+
+img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+/* Sidebar Link Hover */
+.menu__link {
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.menu__link:hover {
+  padding-left: 5px;
+  text-shadow: 0 0 8px var(--ifm-color-primary);
+}
